@@ -1873,7 +1873,7 @@ def test_hosted_deployment_files_route_all_paths_to_wsgi_entrypoint() -> None:
     assert vercel["routes"] == [{"src": "/(.*)", "dest": "app.py"}]
     assert procfile == "web: gunicorn app:app --bind 0.0.0.0:$PORT"
     assert python_version == "3.12"
-    assert "cryptography>=48.0.1,<49" in requirements
+    assert "cryptography>=50.0.2,<51" in requirements
     assert "gunicorn>=23" in requirements
     assert "PyYAML>=6" in requirements
     assert not any("playwright" in line.lower() for line in requirements)
